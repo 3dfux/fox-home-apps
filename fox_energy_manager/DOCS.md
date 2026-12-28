@@ -24,3 +24,14 @@ optional manager status. This writes a synthetic UI status, not a sensor
 reading or hardware state. In FOX Home enable Energy planning (simulation)
 and select sensor.fox_energy_manager_shadow under Controls. If Supervisor
 rejects synthetic state publication, see the log; observations still work.
+
+
+## 0.1.2 — report age by sensor
+The four new `*_max_age_seconds` options override the legacy global
+`max_age_seconds` fallback; defaults: grid import 30, export 120, battery
+discharge 30, SOC 300 seconds. Existing entity mappings and credentials stay
+unchanged. These are provisional simulation settings only. Validate each
+sensor's real update cadence and outage behavior before any future control.
+The log and optional synthetic status now include value (valid only), status,
+report age at evaluation and configured age limit. No substitution of stale
+or missing data, no additional device or service calls.

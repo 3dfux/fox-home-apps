@@ -1,6 +1,6 @@
 name: FOX Energy Manager (experimental)
 slug: fox_energy_manager
-version: "0.1.1"
+version: "0.1.2"
 description: Local read-only energy observation and hypothetical allocation
 arch: [aarch64, amd64]
 startup: application
@@ -24,6 +24,10 @@ options:
   dwell_seconds: 30
   max_gap_seconds: 45
   max_age_seconds: 30
+  grid_import_max_age_seconds: 30
+  grid_export_max_age_seconds: 120
+  battery_discharge_max_age_seconds: 30
+  battery_soc_max_age_seconds: 300
   poll_seconds: 10
 schema:
   enabled: bool
@@ -43,4 +47,8 @@ schema:
   dwell_seconds: int(1,3600)
   max_gap_seconds: int(1,3600)
   max_age_seconds: int(1,3600)
+  grid_import_max_age_seconds: int(1,3600)
+  grid_export_max_age_seconds: int(1,3600)
+  battery_discharge_max_age_seconds: int(1,3600)
+  battery_soc_max_age_seconds: int(1,3600)
   poll_seconds: int(5,300)
