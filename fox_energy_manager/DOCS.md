@@ -35,3 +35,21 @@ sensor's real update cadence and outage behavior before any future control.
 The log and optional synthetic status now include value (valid only), status,
 report age at evaluation and configured age limit. No substitution of stale
 or missing data, no additional device or service calls.
+
+## 0.1.6 — combined simulation and optional history
+- `history_enabled`: false by default; local SQLite in /data, retention
+  `history_retention_hours` (1–168, default 24), 50,000 samples maximum.
+  Status summarizes at most 24 h in six bins; sample means, not energy.
+  Disable to stop recording; existing database is not erased automatically.
+- `battery_target_enabled`: false by default. Target percentage must be no
+  lower than reserve. Battery demand is hypothetical incremental charging.
+- `export_buffer_w`: default 0; reserve part of observed grid export before
+  allocating the remaining hypothetical budget.
+- `ev_model_enabled`: false by default. Select exactly 1 or 3 fixed phases,
+  nominal voltage (default 230 V), min/max integer current (default 6/16 A).
+  Current is calculated conservatively by rounding down; it is an equivalent
+  estimate, not a command, measured current or permission to charge.
+  Existing minimum, start margin, dwell and freshness remain applicable.
+- No changes to existing tokens or sensor mappings are required. Leave both
+  demand values at zero until explicitly testing hypothetical allocation.
+  Do not connect any automations to these simulated outputs.
