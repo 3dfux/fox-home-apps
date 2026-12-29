@@ -53,3 +53,19 @@ or missing data, no additional device or service calls.
 - No changes to existing tokens or sensor mappings are required. Leave both
   demand values at zero until explicitly testing hypothetical allocation.
   Do not connect any automations to these simulated outputs.
+
+## 0.1.8 — grouped Web UI and strategy
+After starting the app, select **Open Web UI** in Home Assistant. The local
+read-only interface shows the applied simulation settings, sensor report ages,
+allocation and history status, in DE or EN. There is no host port or external
+service; only the Supervisor ingress peer is accepted. Edit settings in the
+native HA Configuration tab and restart the app. No token or entity ID is
+shown on the Web UI.
+- `strategy_mode: manual` (default): unchanged behavior using `priority`
+  and configured hypothetical demand.
+- `battery_first` or `ev_first`: overrides `priority`, still subject to
+  the existing sensor freshness, SOC target/reserve and EV gate.
+- `off`: continue observations/history, with no allocation or EV eligibility.
+  This is **not** a command to stop the physical EV or battery.
+No active control, no phase switching, no new permissions beyond the local
+HA ingress interface. HA deployment needs an on-site smoke test.
