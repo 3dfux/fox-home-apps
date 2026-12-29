@@ -1,3 +1,8 @@
+# 0.1.10
+- Optional remaining-day PV forecast for bounded hypothetical SOC target.
+- Optional connected/available binary sensor gates and charging observation.
+- Bilingual forecast and availability diagnostics. No hardware commands.
+
 # 0.1.8
 - Read-only local Web UI within HA (German and English).
 - Explicit simulation modes with existing manual configuration as default.

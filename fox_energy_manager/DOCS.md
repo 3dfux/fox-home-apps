@@ -69,3 +69,28 @@ shown on the Web UI.
   This is **not** a command to stop the physical EV or battery.
 No active control, no phase switching, no new permissions beyond the local
 HA ingress interface. HA deployment needs an on-site smoke test.
+
+## 0.1.10 — optional forecast and EV availability
+Forecast simulation is disabled by default. To enable it, first configure a
+fixed SOC target, and then:
+- `forecast_remaining_entity`: explicitly map a sensor for **remaining
+  production today** (kWh or Wh), not instantaneous W or full-day production.
+- `forecast_battery_capacity_kwh`: nominal modeled battery capacity.
+- `forecast_floor_pct`: lowest simulated target; must be between reserve
+  and fixed SOC target (ceiling).
+- `forecast_house_remaining_kwh`: manually estimated remaining household
+  use for the same day. This is not a measured or automatically forecast load.
+- `forecast_confidence_pct`: conservative percentage of predicted remaining
+  energy. The estimated surplus may lower simulated target, never create
+  instantaneous power or force discharge.
+- `forecast_max_age_seconds`: maximum HA report age (default 3600).
+  Missing/stale/invalid forecast falls back to the fixed SOC target.
+Optional availability roles (blank = not configured):
+- `vehicle_connected_entity`: binary sensor on only when physically plugged in.
+- `wallbox_available_entity`: binary sensor on when charger available for
+  charging, including if charging is already ongoing. Confirm actual semantics.
+- `ev_charging_entity`: optional observational binary charging state only.
+- `ev_status_max_age_seconds`: max HA report age (default 120).
+Each configured gate must be fresh and on, otherwise simulated EV allocation
+is zero and start dwell resets. No device action, no charging authorization.
+Configuration changes still use native HA app settings followed by restart.

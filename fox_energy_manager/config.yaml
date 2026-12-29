@@ -1,6 +1,6 @@
 name: FOX Energy Manager (experimental)
 slug: fox_energy_manager
-version: "0.1.8"
+version: "0.1.10"
 description: Local read-only energy observation and hypothetical allocation
 arch: [aarch64, amd64]
 startup: application
@@ -27,6 +27,13 @@ options:
   battery_demand_w: 0
   battery_target_enabled: false
   battery_target_pct: 100
+  forecast_enabled: false
+  forecast_remaining_entity: ""
+  forecast_battery_capacity_kwh: 10
+  forecast_floor_pct: 50
+  forecast_house_remaining_kwh: 2
+  forecast_confidence_pct: 70
+  forecast_max_age_seconds: 3600
   ev_demand_w: 0
   minimum_ev_w: 0
   start_margin_w: 0
@@ -36,6 +43,10 @@ options:
   ev_nominal_voltage: 230
   ev_min_a: 6
   ev_max_a: 16
+  vehicle_connected_entity: ""
+  wallbox_available_entity: ""
+  ev_charging_entity: ""
+  ev_status_max_age_seconds: 120
   poll_seconds: 10
   max_gap_seconds: 45
   max_age_seconds: 30
@@ -61,6 +72,13 @@ schema:
   battery_demand_w: float(0,1000000)
   battery_target_enabled: bool
   battery_target_pct: float(0,100)
+  forecast_enabled: bool
+  forecast_remaining_entity: str
+  forecast_battery_capacity_kwh: float(0.1,1000)
+  forecast_floor_pct: float(0,100)
+  forecast_house_remaining_kwh: float(0,100000)
+  forecast_confidence_pct: float(0,100)
+  forecast_max_age_seconds: int(1,86400)
   ev_demand_w: float(0,1000000)
   minimum_ev_w: float(0,1000000)
   start_margin_w: float(0,1000000)
@@ -70,6 +88,10 @@ schema:
   ev_nominal_voltage: int(200,250)
   ev_min_a: int(6,32)
   ev_max_a: int(6,32)
+  vehicle_connected_entity: str
+  wallbox_available_entity: str
+  ev_charging_entity: str
+  ev_status_max_age_seconds: int(1,3600)
   poll_seconds: int(5,300)
   max_gap_seconds: int(1,3600)
   max_age_seconds: int(1,3600)
