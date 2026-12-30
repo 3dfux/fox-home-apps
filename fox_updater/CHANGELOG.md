@@ -1,3 +1,7 @@
+# 0.4.1
+- Verify manifest-driven relight-v4 scene packs, dynamic atlas pages and texture limits.
+- Preserve V3 installs and existing scene versions; explicit offline and private-catalog workflows unchanged.
+
 # 0.4.0
 - Explicit private house catalog and server-side verified scene download; offline ZIP retained.
 - Separate scoped asset credential, no profile activation or existing scene overwrite.

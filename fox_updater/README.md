@@ -12,7 +12,7 @@ Stop the app when finished.
 2. Select Activate to activate the staged runtime, or enter a previously staged
    version to roll back. Existing different loaders are never overwritten.
 3. Choose the private scene runtime ZIP and its separately supplied SHA-256.
-   The installer imports supported versioned relight-v3 graphics only. It will
+   The installer imports supported versioned relight-v3 and relight-v4 graphics only. It will
    not replace a different existing scene or write the optional starter YAML.
 4. In HA dashboard Resources register exactly one JavaScript module:
    /local/fox-core/fox-loader-development.js. Create a separate test dashboard,
@@ -62,3 +62,10 @@ catalog, each chunk, the complete ZIP and each scene member are checked.
 Copy the supplied starter into a new card; existing cards and scenes are
 not changed. Offline scene ZIP remains available. Do not share household
 repositories or tokens between households.
+
+## Relight V4 (0.4.1)
+V4 scene packs use a variable list of passes and padded multi-page atlases.
+Installation verifies the exact manifest-derived members, RGB8 atlas dimensions,
+resource limits and separate SHA-256 checksums. Existing V3 packs remain supported.
+Use a V4-capable development runtime and import the scene manifest into a copy of
+your card configuration before assigning the additional light entities.
